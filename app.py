@@ -63,7 +63,7 @@ def answer_question(vectorstore, question):
     docs = vectorstore.similarity_search(question, k=4)
     context = "\n\n".join([d.page_content for d in docs])
     response = groq_client.chat.completions.create(
-        model="llama3-8b-8192",
+        model="llama-3.3-70b-versatile",
         messages=[
             {"role": "system", "content": "Answer questions based only on the provided video transcript context."},
             {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {question}"}
