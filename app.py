@@ -16,11 +16,18 @@ def load_video():
     if not url:
         return jsonify({"error": "No URL provided"}), 400
     try:
+        print(f"[1] Fetching transcript for: {url}")
         transcript = fetch_transcript(url)
+        print(f"[2] Transcript length: {len(transcript)} chars")
+        
         vectorstore = build_vectorstore(transcript)
+        print("[3] Vectorstore built successfully")
+        
         sessions[url] = vectorstore
         return jsonify({"message": "Video loaded successfully"})
     except Exception as e:
+        import traceback
+        print("ERROR:", traceback.format_exc())   # full trace in Render logs
         return jsonify({"error": str(e)}), 500
 
 @app.route("/chat", methods=["POST"])
